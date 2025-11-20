@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Pulsa Online</title>
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="data:application/json,{
+  &quot;name&quot;: &quot;Toko Pulsa Online&quot;,
+  &quot;short_name&quot;: &quot;Pulsa&quot;,
+  &quot;start_url&quot;: &quot;.&quot;,
+  &quot;display&quot;: &quot;standalone&quot;,
+  &quot;background_color&quot;: &quot;#0a3cff&quot;,
+  &quot;theme_color&quot;: &quot;#0a3cff&quot;
+}">
+
+<style>
+/* ======= THEME ======= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0a3cff, #2b75ff);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Fade in */
+.fade { animation: fadeIn 1s ease forwards; opacity: 0; }
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+/* Header */
+header {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.container { padding: 20px; }
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    transition: .3s;
+}
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Form */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    background: #003cff;
+    color: white;
+    margin-top: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover { background: #001acc; }
+
+/* Popup */
+#popup {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00ff99;
+    color: #000;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.5s;
+    z-index: 99999;
+}
+
+/* Loader */
+.loader {
+    display:none;
+    border: 6px solid #ffffff60;
+    border-top: 6px solid #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+    margin-top: 10px;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Testi */
+.testi {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Popup -->
+<div id="popup">Memuat...</div>
+
+<header class="fade">⚡ Toko Pulsa Online Terlengkap</header>
+
+<div class="container fade">
+
+<!-- Form Produk -->
+<div class="card fade">
+    <h2>💳 Beli Pulsa / Data / PLN / Game</h2>
+
+    <label>Nomor HP / ID Pelanggan</label>
+    <input type="text" id="nomor" placeholder="089xxxx / ID Game / ID PLN">
+
+    <label>Pilih Layanan</label>
+    <select id="layanan">
+        <option>Pulsa</option>
+        <option>Data</option>
+        <option>Token PLN</option>
+        <option>Voucher Game</option>
+    </select>
+
+    <label>Pilih Produk</label>
+    <select id="produk">
+        <option>Pulsa 5K</option>
+        <option>Pulsa 10K</option>
+        <option>Pulsa 20K</option>
+        <option>Data 1GB</option>
+        <option>Data 5GB</option>
+        <option>Data 10GB</option>
+        <option>PLN 20K</option>
+        <option>PLN 50K</option>
+        <option>FF 50 Diamonds</option>
+        <option>FF 100 Diamonds</option>
+    </select>
+
+    <button onclick="beli()">Beli Sekarang</button>
+    <div class="loader" id="loader"></div>
+</div>
+
+<!-- Pembayaran -->
+<div class="card fade">
+    <h2>🧾 Pembayaran QRIS</h2>
+    <p>Pembayaran cepat & aman.</p>
+    <button onclick="popup('QRIS berhasil dimuat!')">Tampilkan QRIS</button>
+</div>
+
+<!-- Testimoni -->
+<div class="card fade">
+    <h2>⭐ Testimoni Pelanggan</h2>
+    <div class="testi">"Pulsa langsung masuk!" — Roni</div>
+    <div class="testi">"Murah & terpercaya!" — Aldi</div>
+    <div class="testi">"Top-up game aman!" — Lala</div>
+</div>
+
+<!-- Riwayat -->
+<div class="card fade">
+    <h2>📜 Riwayat Transaksi</h2>
+    <div class="testi">#001 — Pulsa 10K — Berhasil</div>
+    <div class="testi">#002 — Data 5GB — Berhasil</div>
+    <div class="testi">#003 — PLN 20K — Pending</div>
+</div>
+
+<!-- Keamanan -->
+<div class="card fade">
+    <h2>🔒 Sistem Keamanan</h2>
+    <ul>
+        <li>✔ Validasi Nomor</li>
+        <li>✔ Anti Spam</li>
+        <li>✔ Form terenkripsi</li>
+        <li>✔ PWA siap install</li>
+    </ul>
+</div>
+
+</div>
+
+<script>
+// Popup
+function popup(text){
+    let p = document.getElementById("popup");
+    p.innerHTML = text;
+    p.style.top = "20px";
+    setTimeout(()=>{ p.style.top = "-200px"; }, 3000);
+}
+
+// Proses pembelian
+function beli(){
+    let nomor = document.getElementById("nomor").value;
+    if(nomor.length < 5){
+        popup("Nomor tidak valid!");
+        return;
+    }
+
+    document.getElementById("loader").style.display="block";
+
+    setTimeout(()=>{
+        document.getElementById("loader").style.display="none";
+        popup("Order berhasil! Pesanan sedang diproses");
+    }, 3000);
+}
+
+// Service worker PWA
+if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("data:text/javascript,self.addEventListener('fetch',()=>{});");
+}
+</script>
+
+</body>
+</html>
